@@ -1,11 +1,21 @@
-provider "aws" {
-  region  = var.aws_region
-  version = "~> 2.32.0"
-}
-
 terraform {
+  required_version = ">= 0.13, < 0.14"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "3.76.1"
+    }
+    vault = {
+      source  = "hashicorp/vault"
+      version = "5.14.0"
+    }
   backend "s3" {
   }
+}
+
+provider "aws" {
+  region  = var.aws_region
 }
 
 # Configure the remote state data source to acquire configuration
